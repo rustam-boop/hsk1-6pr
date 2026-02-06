@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HSK3 Карточки — Русская платформа</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">漢</div>
+        <div>
+          <h1>HSK3 карточки</h1>
+          <p>Учите иероглифы через озвучивание и самопроверку</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Всего</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+        <div class="stat clickable" id="stat-due-box" role="button" tabindex="0" aria-label="Показать карточки к повторению">
+          <span class="stat-label">К повторению</span>
+          <span class="stat-value" id="stat-due">0</span>
+        </div>
+        <div class="stat clickable" id="stat-mastered-box" role="button" tabindex="0" aria-label="Показать освоенные карточки">
+          <span class="stat-label">Освоено</span>
+          <span class="stat-value" id="stat-mastered">0</span>
+        </div>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Выбор уровня">
+      <button class="tab" data-level="HSK1">HSK1</button>
+      <button class="tab" data-level="HSK2">HSK2</button>
+      <button class="tab active" data-level="HSK3">HSK3</button>
+      <button class="tab" data-level="HSK4">HSK4</button>
+      <button class="tab" data-level="HSK5">HSK5</button>
+      <button class="tab" data-level="HSK6">HSK6</button>
+    </nav>
+
+    <section class="card-zone">
+      <div class="card" id="card">
+        <div class="card-front">
+          <div class="hanzi" id="card-hanzi">載入…</div>
+          <div class="hint">Нажмите на карточку, чтобы увидеть перевод</div>
+        </div>
+        <div class="card-back" id="card-back">
+          <div class="pinyin" id="card-pinyin"></div>
+          <div class="ru" id="card-ru"></div>
+        </div>
+      </div>
+
+      <div class="controls" id="controls">
+        <button class="btn good" data-grade="know">Знаю</button>
+        <button class="btn repeat" data-grade="again">Не знаю</button>
+        <button class="btn later" data-grade="later">Повторить позже</button>
+        <button class="btn hard" data-grade="hard">Сложно</button>
+      </div>
+
+      <div class="session">
+        <div class="progress">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="session-meta" id="session-meta">0 из 0</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-row">
+        <div class="tip">
+          Карточки для изучения берутся только из списка “К повторению”.
+        </div>
+        <button class="btn ghost" id="shuffle">Перемешать</button>
+        <button class="btn ghost" id="reset">Сбросить прогресс</button>
+      </div>
+      <div class="panel-row">
+        <div class="tip">
+          Совет: сначала прочитайте иероглиф вслух, а затем нажмите на карточку.
+        </div>
+      </div>
+    </section>
+
+    <section class="list-panel" id="list-panel" aria-live="polite">
+      <div class="list-header">
+        <h2 id="list-title">Список</h2>
+        <div class="list-actions">
+          <button class="btn ghost" id="list-print">Пропись</button>
+          <button class="btn ghost" id="list-close">Скрыть</button>
+        </div>
+      </div>
+      <div class="list-options">
+        <label>
+          Тип сетки
+          <select id="grid-type">
+            <option value="tian">田字格 (классическая)</option>
+            <option value="mi">米字格 (с диагоналями)</option>
+          </select>
+        </label>
+        <label>
+          Размер
+          <select id="grid-size">
+            <option value="large">Большая</option>
+            <option value="medium" selected>Средняя</option>
+            <option value="small">Мелкая</option>
+          </select>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="grid-pinyin" checked />
+          Пиньинь под образцом
+        </label>
+      </div>
+      <div class="list-body" id="list-body"></div>
+    </section>
+  </main>
+
+  <script src="data/cards-hsk1.js"></script>
+  <script src="data/cards-hsk2.js"></script>
+  <script src="data/cards-hsk3.js"></script>
+  <script src="data/cards-hsk4.js"></script>
+  <script src="data/cards-hsk5.js"></script>
+  <script src="data/cards-hsk6.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
